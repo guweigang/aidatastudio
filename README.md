@@ -53,6 +53,8 @@ Open **Actions -> Build AIData Studio -> Run workflow**, then choose:
   `https://cnb.cool/bullsoft/vtable.git`.
 - `VJSX_REPO`: vjsx repository URL. Defaults to
   `https://github.com/guweigang/vjsx.git`.
+- The default vjsx revision is pinned in `scripts/ci/vjsx.commit`. Set
+  `VJSX_REF` only for an explicit workflow override.
 - `VTABLE_SIDECAR_V_FLAGS`: V compile flags. Defaults to
   `-cc clang -show-c-output -d build_quickjs -d use_openssl`.
 - `VTABLE_WINDOWS_SIDECAR_V_FLAGS`: Windows sidecar V compile flags. Defaults
