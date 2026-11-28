@@ -72,7 +72,7 @@ Copy-Item -Force (Join-Path $typescriptSource "*.js") $typescriptTarget
 New-Item -ItemType Directory -Force -Path $webRuntimeTarget | Out-Null
 Copy-Item -Recurse -Force (Join-Path $webRuntimeSource "*") $webRuntimeTarget
 
-$sourcePluginRoot = (Resolve-Path "plugins").Path
+$sourcePluginRoot = (Resolve-Path "driver/plugins").Path
 Get-ChildItem -Path $sourcePluginRoot -Directory | Sort-Object Name | ForEach-Object {
   $manifestSource = Join-Path $_.FullName "manifest.json"
   if (!(Test-Path $manifestSource)) {
