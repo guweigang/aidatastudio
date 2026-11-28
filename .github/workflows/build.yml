@@ -61,6 +61,7 @@ jobs:
       source_ref: ${{ inputs.source_ref }}
       release_mode: ${{ inputs.release_mode }}
       target_mode: ${{ inputs.target_mode }}
+      candidate: ${{ !inputs.publish_github_release }}
       publish_github_release: ${{ inputs.publish_github_release }}
     secrets: inherit
 

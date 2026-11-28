@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
-set -- release
+if [ "${CANDIDATE_ONLY:-false}" = true ]; then
+  unset VTABLE_RELEASE_EVAL_PROVIDER_API_KEY VTABLE_TEST_MYSQL_PASSWORD VTABLE_TEST_POSTGRES_PASSWORD
+  unset TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+  set -- candidate
+else
+  set -- release
+fi
 case "${RELEASE_MODE:-unsigned}" in
   unsigned) set -- "$@" --sign adhoc ;;
   signed) set -- "$@" --sign distribution ;;

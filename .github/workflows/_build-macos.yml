@@ -12,6 +12,9 @@ on:
       target_mode:
         required: true
         type: string
+      candidate:
+        type: boolean
+        default: false
       prepare_updater:
         type: boolean
         default: false
@@ -183,6 +186,7 @@ jobs:
 
       - name: Build macOS release
         env:
+          CANDIDATE_ONLY: ${{ inputs.candidate && !inputs.publish_github_release && !inputs.prepare_updater }}
           RELEASE_MODE: ${{ inputs.release_mode }}
           TARGET_MODE: ${{ matrix.target_mode }}
           VTABLE_VJSX_PATH: ${{ github.workspace }}/${{ env.VJSX_DIR }}

@@ -26,6 +26,11 @@ test('release modes and architecture selectors only forward standard workflow ar
     }
   }
 }));
+test('candidate builds use the source candidate command', () => fixture(({ run, trace }) => {
+  const result = run('build-release.sh', { CANDIDATE_ONLY: 'true', RELEASE_MODE: 'unsigned', TARGET_MODE: 'intel' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(trace(), ['candidate', '--sign', 'adhoc']);
+}));
 test('precheck does not prepare sidecar, build frontend or invoke ambient Cargo', () => fixture(({ run, trace }) => {
   const result = run('check-build-inputs.sh');
   assert.equal(result.status, 0, result.stderr);
