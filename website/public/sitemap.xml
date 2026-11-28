@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.aidata.studio/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.aidata.studio/en/</loc><priority>0.9</priority></url>
+  <url><loc>https://www.aidata.studio/features/database/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.aidata.studio/features/world-model/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.aidata.studio/features/agent/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.aidata.studio/features/notebook/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.aidata.studio/features/tasks/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.aidata.studio/features/workspace/</loc><priority>0.8</priority></url>
+  <url><loc>https://www.aidata.studio/articles/</loc><priority>0.7</priority></url>
+</urlset>

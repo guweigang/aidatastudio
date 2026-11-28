@@ -1,0 +1,69 @@
+---
+import { copy, type Language } from '../data/site';
+
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+const { platform, applications } = copy[lang].nav;
+const sections = [
+  { id: 'platform', label: platform },
+  { id: 'workspace', label: lang === 'zh' ? '工作空间' : 'Workspace' },
+  { id: 'model', label: lang === 'zh' ? '应用模型' : 'App Model' },
+  { id: 'cases', label: applications },
+  { id: 'contact', label: copy[lang].nav.contact },
+  { id: 'download', label: lang === 'zh' ? '下载' : 'Download' },
+];
+---
+
+<nav class="section-navigation" aria-label={lang === 'zh' ? '页内导航' : 'On this page'}>
+  {sections.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+</nav>
+
+<style>
+  .section-navigation {
+    display:grid;
+    justify-items:start;
+    gap:8px;
+    width:max-content;
+    margin-top:22px;
+  }
+  .section-navigation a {
+    display:flex;
+    align-items:center;
+    min-height:36px;
+    padding:0 12px;
+    border:1px solid rgba(148,198,255,.26);
+    border-radius:10px;
+    background:rgba(8,13,32,.65);
+    backdrop-filter:blur(12px);
+    color:var(--pearl);
+    font-size:.875rem;
+    font-weight:600;
+  }
+  .section-navigation a:hover, .section-navigation a:focus-visible {
+    border-color:var(--aurora);
+    color:var(--aurora);
+  }
+  :global(.site-main:has(.section-navigation) > section[id]) { scroll-margin-top:72px; }
+  @media (min-width:1050px) and (min-height:480px) {
+    .section-navigation {
+      position:fixed;
+      z-index:2;
+      top:50%;
+      right:max(20px, calc((100vw - 1480px) / 2));
+      transform:translateY(-50%);
+      margin:0;
+    }
+    :global(.site-main:has(.section-navigation) > section > .shell) {
+      --content-inset:max(24px, calc((100% - 1180px) / 2));
+      --rail-inset:max(20px, calc((100% - 1480px) / 2));
+      width:min(1180px, calc(100% - var(--content-inset) - var(--rail-inset) - 174px));
+      margin-inline:var(--content-inset) auto;
+    }
+  }
+  @media (max-width:600px) {
+    :global(.site-main:has(.section-navigation) > section[id]) { scroll-margin-top:64px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    :global(html:has(.section-navigation)) { scroll-behavior:auto; }
+  }
+</style>

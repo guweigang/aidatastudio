@@ -1,0 +1,19 @@
+---
+import { copy, site, type Language } from '../data/site';
+const { lang = 'zh' } = Astro.props;
+const t = copy[lang];
+---
+<section id="download" class="section grid-bg">
+  <div class="shell">
+    <div class="glass download-panel">
+      <div class="eyebrow">{t.sections.download.label}</div>
+      <h2 style="font-size:clamp(2.2rem,5vw,4.5rem);line-height:1.05;letter-spacing:-.04em;margin:18px 0 0">{t.sections.download.title}</h2>
+      <p class="lede">{t.sections.download.body}</p>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px">
+        <a class="button button-primary" data-download-auto="mac-arm" href="https://update.aidata.studio/latest.json">{lang === 'zh' ? '下载 macOS 版本' : 'Download for macOS'} <span data-version>v0.6.1</span></a>
+        <a class="button button-secondary" href={site.github} target="_blank" rel="noreferrer">{lang === 'zh' ? '查看 GitHub' : 'View on GitHub'}</a>
+      </div>
+      <p style="margin:20px 0 0;color:var(--muted);font-size:.85rem">{lang === 'zh' ? '支持 macOS 与 Windows，Linux 版本正在准备中。' : 'macOS and Windows are supported. Linux is coming later.'}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import { copy, type Language } from '../data/site';
+
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+---
+
+<figure class="hero-visual sprite-preview">
+  <picture class="sprite-stage">
+    <source media="(prefers-reduced-motion: reduce)" srcset="/assets/aidata_sprite_dark-still.png" />
+    <img src="/assets/aidata_sprite_dark.gif" width="640" height="360"
+      alt={lang === 'zh' ? 'Data Sprite 手持一块发光的数据看板' : 'Data Sprite holding a glowing data dashboard'} />
+  </picture>
+  <figcaption>
+    <strong>Data Sprite</strong>
+    <p>{copy[lang].hero.sprite}</p>
+  </figcaption>
+</figure>
+
+<style>
+  .sprite-preview {
+    width:min(100%, 420px);
+    justify-self:center;
+    margin:0;
+  }
+  .sprite-stage {
+    display:block;
+    overflow:hidden;
+    border-radius:22px;
+    background:linear-gradient(180deg, #18181b, #1d1d20 74%, #24262f);
+    box-shadow:0 22px 54px rgba(0,0,0,.24);
+  }
+  .sprite-stage img {
+    display:block;
+    width:100%;
+    height:auto;
+    mask-image:linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(to bottom, transparent, #000 9%, #000 96%, transparent);
+    mask-composite:intersect;
+  }
+  figcaption {
+    margin-top:14px;
+    padding-inline:4px;
+    color:var(--pearl);
+  }
+  figcaption p {
+    margin:4px 0 0;
+    color:var(--muted);
+    font-size:.9rem;
+    line-height:1.6;
+  }
+</style>

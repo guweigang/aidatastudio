@@ -1,0 +1,5 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { features } from '../../data/site';
+---
+<SiteLayout title="产品能力" description="Ai Data Studio 的数据库接入、World Model、Agent、Notebook、Tasks 与 Workspace 能力。"><section class="section grid-bg" style="padding-top:112px"><div class="shell"><div class="eyebrow">CAPABILITY DIRECTORY</div><h1 class="headline">从数据库世界，<br /><span class="gradient-text">到 AI 应用运行时。</span></h1><p class="lede">首页讲清产品如何工作，能力目录则把每一层展开，方便你按实际问题深入了解。</p><div class="feature-grid">{features.map((feature) => <a class="feature-card" href={`/features/${feature.slug}/`}><div style="display:flex;justify-content:space-between;gap:12px"><strong>{feature.zh.nav}</strong><span class="feature-arrow">↗</span></div><h2 style="font-size:1.35rem;margin:30px 0 0">{feature.zh.title}</h2><p>{feature.zh.summary}</p><span style="color:var(--electric);font-weight:700">查看详情 →</span></a>)}</div></div></section></SiteLayout>

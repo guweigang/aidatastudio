@@ -1,0 +1,6 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const articles = await getCollection('articles', ({ data }) => data.locale === 'zh');
+---
+<SiteLayout title="文章" description="Ai Data Studio 关于数据库世界、World Model、Agent、Notebook 和 AI 原生应用的文章。"><section class="section grid-bg" style="padding-top:112px"><div class="shell"><div class="eyebrow">KNOWLEDGE</div><h1 class="headline">把产品讲清楚，<br /><span class="gradient-text">也把世界讲清楚。</span></h1><p class="lede">从产品方法、应用案例到数据库与 Agent 的协作方式，持续记录 Ai Data Studio 如何构建 AI 原生应用。</p><div class="article-list">{articles.map((article) => <a class="article-card" href={`/articles/${article.id.replace(/\.md$/, '')}/`}><h2 style="margin:0;font-size:1.5rem">{article.data.title}</h2><p>{article.data.description}</p><small style="display:block;margin-top:14px;color:var(--aurora)">{article.data.published.toISOString().slice(0, 10)} · 阅读文章 →</small></a>)}</div></div></section></SiteLayout>

@@ -1,0 +1,6 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const articles = await getCollection('articles', ({ data }) => data.locale === 'zh');
+---
+<SiteLayout lang="en" title="Articles" description="Articles about database worlds, World Models, Agents, Notebooks, and AI-native applications."><section class="section grid-bg" style="padding-top:112px"><div class="shell"><div class="eyebrow">KNOWLEDGE</div><h1 class="headline">Explain the product.<br /><span class="gradient-text">Explain the world.</span></h1><p class="lede">Notes on how Ai Data Studio builds AI-native applications around real databases, business semantics, and durable execution.</p><div class="article-list">{articles.map((article) => <a class="article-card" href={`/en/articles/${article.id.replace(/\.md$/, '')}/`}><h2 style="margin:0;font-size:1.5rem">Database defines the world. Agent brings it to life.</h2><p>{article.data.description}</p><small style="display:block;margin-top:14px;color:var(--aurora)">{article.data.published.toISOString().slice(0, 10)} · Read article →</small></a>)}</div></div></section></SiteLayout>

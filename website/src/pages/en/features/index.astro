@@ -1,0 +1,5 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { features } from '../../../data/site';
+---
+<SiteLayout lang="en" title="Capabilities" description="Database adapters, World Model, Agent, Notebook, Tasks, and Workspace capabilities in Ai Data Studio."><section class="section grid-bg" style="padding-top:112px"><div class="shell"><div class="eyebrow">CAPABILITY DIRECTORY</div><h1 class="headline">From the database world,<br /><span class="gradient-text">to an AI application runtime.</span></h1><p class="lede">The homepage explains how the product works. This directory opens up each capability for a deeper look.</p><div class="feature-grid">{features.map((feature) => <a class="feature-card" href={`/en/features/${feature.slug}/`}><div style="display:flex;justify-content:space-between;gap:12px"><strong>{feature.en.nav}</strong><span class="feature-arrow">↗</span></div><h2 style="font-size:1.35rem;margin:30px 0 0">{feature.en.title}</h2><p>{feature.en.summary}</p><span style="color:var(--electric);font-weight:700">Read more →</span></a>)}</div></div></section></SiteLayout>

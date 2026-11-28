@@ -1,0 +1,11 @@
+---
+import { copy, site, type Language } from '../data/site';
+const { lang = 'zh' } = Astro.props;
+const t = copy[lang];
+---
+<footer class="site-footer">
+  <div class="shell footer-row">
+    <div style="display:flex;align-items:center;gap:12px"><img src="/assets/tray.png" alt="" style="width:28px;height:28px" /> <span>© 2026 {site.name}. {t.footer}</span></div>
+    <div class="footer-links"><a href={site.github} target="_blank" rel="noreferrer">GitHub</a><a href={lang === 'zh' ? '/articles/' : '/en/articles/'}>{t.nav.articles}</a><a href={lang === 'zh' ? '/#contact' : '/en/#contact'}>{t.nav.contact}</a></div>
+  </div>
+</footer>

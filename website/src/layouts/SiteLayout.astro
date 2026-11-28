@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { copy, site, type Language } from '../data/site';
+
+interface Props { lang?: Language; title?: string; description?: string; }
+const { lang = 'zh', title = '以数据库为中心的 AI 原生应用平台', description = 'Ai Data Studio 将数据库、业务语义、Agent、Notebook、Tasks 和 Workspace 组织成完整的 AI 原生应用运行时。' } = Astro.props;
+const t = copy[lang];
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} · {site.name}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href={`https://www.aidata.studio${Astro.url.pathname}`} />
+    <link rel="icon" href="/ads-square-transparent.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={`${title} · ${site.name}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`https://www.aidata.studio${Astro.url.pathname}`} />
+    <meta property="og:image" content="https://www.aidata.studio/assets/ai_world_model_ide.png" />
+  </head>
+  <body>
+    <Header lang={lang} />
+    <main class="site-main"><slot /></main>
+    <Footer lang={lang} />
+    <script is:inline>
+      const releaseUrl = '/latest.json';
+      fetch(releaseUrl).then((response) => response.ok ? response.json() : null).then((release) => {
+        if (!release?.version) return;
+        document.querySelectorAll('[data-version]').forEach((node) => node.textContent = `v${release.version.replace(/^v/, '')}`);
+        document.querySelectorAll('[data-download-auto]').forEach((node) => {
+          const key = node.getAttribute('data-download-auto');
+          const platformKey = key === 'mac-arm' ? 'darwin-aarch64' : key === 'mac-intel' ? 'darwin-x86_64' : key === 'windows' ? 'windows-x86_64' : key;
+          const url = release.platforms?.[platformKey]?.url || release.downloads?.[key] || release[key];
+          if (url) node.setAttribute('href', url);
+        });
+      }).catch(() => {});
+      document.querySelectorAll('[data-screenshot-tab]').forEach((tab) => tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-screenshot-tab]').forEach((item) => item.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const image = document.querySelector('[data-screenshot-main]');
+        if (image) { image.setAttribute('src', tab.getAttribute('data-src') || ''); image.setAttribute('alt', tab.getAttribute('data-alt') || ''); }
+      }));
+    </script>
+  </body>
+</html>

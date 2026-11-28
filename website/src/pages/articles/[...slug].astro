@@ -1,0 +1,7 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+export async function getStaticPaths() { const entries = await getCollection('articles', ({ data }) => data.locale === 'zh'); return entries.map((entry) => ({ params: { slug: entry.id.replace(/\.md$/, '') }, props: { entry } })); }
+const { entry } = Astro.props; const { Content } = await render(entry);
+---
+<SiteLayout title={entry.data.title} description={entry.data.description}><article class="shell prose"><div class="eyebrow">ARTICLE</div><h1>{entry.data.title}</h1><div class="article-meta"><span>作者：{entry.data.author}</span><span>发布时间：{entry.data.published.toISOString().slice(0, 10)}</span></div><p class="lede">{entry.data.description}</p><Content /></article></SiteLayout>

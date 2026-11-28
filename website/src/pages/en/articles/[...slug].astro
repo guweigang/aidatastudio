@@ -1,0 +1,7 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+export async function getStaticPaths() { const entries = await getCollection('articles', ({ data }) => data.locale === 'zh'); return entries.map((entry) => ({ params: { slug: entry.id.replace(/\.md$/, '') }, props: { entry } })); }
+const { entry } = Astro.props; const { Content } = await render(entry);
+---
+<SiteLayout lang="en" title="Database defines the world. Agent brings it to life." description="How Ai Data Studio turns database facts into durable AI-native applications."><article class="shell prose"><div class="eyebrow">ARTICLE</div><h1>Database defines the world. Agent brings it to life.</h1><div class="article-meta"><span>By {entry.data.author}</span><span>Published {entry.data.published.toISOString().slice(0, 10)}</span></div><p class="lede">How Ai Data Studio turns database facts into durable AI-native applications.</p><Content /></article></SiteLayout>

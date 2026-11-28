@@ -1,0 +1,50 @@
+---
+import { copy, site, type Language } from '../data/site';
+const { lang = 'zh' } = Astro.props;
+const t = copy[lang];
+const path = Astro.url.pathname;
+const isFeatures = lang === 'zh' ? path === '/features/' || path.startsWith('/features/') : path === '/en/features/' || path.startsWith('/en/features/');
+const isArticles = lang === 'zh' ? path === '/articles/' || path.startsWith('/articles/') : path === '/en/articles/' || path.startsWith('/en/articles/');
+const alternate = lang === 'zh'
+  ? `/en${path === '/' ? '/' : path}`
+  : path.replace(/^\/en(?=\/|$)/, '') || '/';
+---
+<header class="site-header" style="position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(148,198,255,.14);background:rgba(8,13,32,.88);backdrop-filter:blur(18px)">
+  <div class="shell header-row">
+    <a href={lang === 'zh' ? '/' : '/en/'} aria-label="Ai Data Studio">
+      <picture>
+        <source media="(max-width:390px)" srcset="/ads-square-transparent.png" />
+        <img src="/assets/logo.png" alt="Ai Data Studio" />
+      </picture>
+    </a>
+    <nav aria-label={lang === 'zh' ? '主导航' : 'Primary'}>
+      <a class:list={['nav-link', 'desktop-link', isFeatures && 'is-active']} href={lang === 'zh' ? '/features/' : '/en/features/'} aria-current={isFeatures ? 'page' : undefined}>{t.nav.features}</a>
+      <a class="nav-link market-link" href={site.marketplace}>{t.nav.marketplace}</a>
+      <a class:list={['nav-link', 'desktop-link', isArticles && 'is-active']} href={lang === 'zh' ? '/articles/' : '/en/articles/'} aria-current={isArticles ? 'page' : undefined}>{t.nav.articles}</a>
+      <a class="desktop-link" href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+      <a href={alternate} class="button button-secondary language-link">{lang === 'zh' ? 'EN' : '中文'}</a>
+      <a href={lang === 'zh' ? '/#download' : '/en/#download'} class="button button-primary release-link">{t.nav.download} <span data-version>v0.6.1</span></a>
+    </nav>
+  </div>
+</header>
+<style>
+  .header-row { display:flex; align-items:center; justify-content:space-between; min-height:72px; gap:24px; }
+  .header-row img { display:block; width:190px; height:auto; }
+  nav { display:flex; align-items:center; gap:22px; color:rgba(246,250,255,.7); font-size:.9rem; white-space:nowrap; }
+  .market-link { color:var(--pearl); }
+  .language-link { min-height:36px; padding:0 14px; font-size:.78rem; }
+  .release-link { min-height:40px; padding:0 16px; }
+  nav .nav-link { position:relative; padding:9px 0; transition:color .2s ease; }
+  nav .nav-link:hover { color:white; }
+  nav .nav-link.is-active { color:var(--aurora); font-weight:700; }
+  nav .nav-link.is-active::after { content:''; position:absolute; right:0; bottom:1px; left:0; height:2px; border-radius:2px; background:var(--aurora); box-shadow:0 0 12px rgba(34,224,255,.8); }
+  @media (max-width:900px) { .desktop-link { display:none; } .header-row img { width:160px; } }
+  @media (max-width:600px) {
+    .header-row { min-height:64px; gap:8px; }
+    .header-row img { width:clamp(92px,25vw,160px); }
+    nav { gap:9px; font-size:.8125rem; }
+    .language-link,.release-link { padding:0 9px; }
+  }
+  @media (max-width:450px) { .release-link [data-version] { display:none; } }
+  @media (max-width:390px) { .header-row img { width:34px; height:34px; object-fit:contain; } }
+</style>

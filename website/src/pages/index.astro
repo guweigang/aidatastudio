@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import DownloadPanel from '../components/DownloadPanel.astro';
+import SectionNavigation from '../components/SectionNavigation.astro';
+import SpritePreview from '../components/SpritePreview.astro';
+import { applicationModel, caseStudies, copy, modelLayers, screenshots } from '../data/site';
+const lang = 'zh';
+const t = copy[lang];
+---
+<SiteLayout lang={lang} title="以数据库为中心，构建 AI 原生应用" description={t.hero.body}>
+  <section class="section grid-bg" style="padding-top:110px">
+    <div class="shell">
+      <div class="hero-intro"><div class="eyebrow">{t.hero.eyebrow}</div><h1 class="headline">{t.hero.title}<br /><span class="gradient-text">Database defines the world.</span></h1></div>
+      <SectionNavigation lang={lang} />
+      <div class="hero-grid">
+        <div class="hero-copy"><p class="lede">{t.hero.body}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px"><a class="button button-primary" href="#download">{t.hero.primary}</a><a class="button button-secondary" href="#cases">{t.hero.secondary}</a></div></div>
+        <SpritePreview lang={lang} />
+      </div>
+      <div class="formula">{t.hero.formula.map((item, index) => <div class="formula-item" key={item}>{item}</div>)}</div>
+    </div>
+  </section>
+
+  <section id="platform" class="section section-light"><div class="shell"><div class="eyebrow">{t.sections.recognition.label}</div><h2 style="max-width:880px;font-size:clamp(2.3rem,5vw,5.2rem);line-height:1;letter-spacing:-.05em;margin:18px 0 0">{t.sections.recognition.title}</h2><p class="lede" style="color:#53627c">{t.sections.recognition.body}</p><div class="flow"><div class="flow-panel" style="background:#0a1026;color:white"><div style="color:var(--aurora);font-weight:700">SQL Agent</div><div class="flow-steps"><div class="flow-step">自然语言问题</div><div class="flow-step">SQL 查询</div><div class="flow-step">查询结果</div></div></div><div class="flow-panel" style="background:linear-gradient(140deg,#112554,#251247);color:white"><div style="color:var(--aurora);font-weight:700">Ai Data Studio</div><div class="flow-steps"><div class="flow-step">数据库世界与业务语义</div><div class="flow-step">Agent 调用 Skills 与 Tools</div><div class="flow-step">Notebook 沉淀逻辑与 UI</div><div class="flow-step">Tasks 让应用持续运行</div></div></div></div></div></section>
+
+  <section id="workspace" class="section"><div class="shell"><div class="eyebrow">{t.sections.screenshots.label}</div><h2 style="font-size:clamp(2.2rem,5vw,4.5rem);line-height:1;letter-spacing:-.04em;margin:18px 0 0">{t.sections.screenshots.title}</h2><p class="lede">{t.sections.screenshots.body}</p><div class="screenshot-layout"><div class="screenshot-tabs">{screenshots.map((item,index) => <button class:list={['screenshot-tab', index === 0 && 'is-active']} data-screenshot-tab data-src={item.src} data-alt={item.zh}><img src={item.src} alt="" loading="lazy" /><span>{item.zh}</span></button>)}</div><div class="media-frame"><img data-screenshot-main src={screenshots[0].src} alt={screenshots[0].zh} /></div></div></div></section>
+
+  <section id="model" class="section section-light"><div class="shell"><div class="eyebrow">{t.sections.model.label}</div><h2 style="font-size:clamp(2.2rem,5vw,4.5rem);line-height:1;letter-spacing:-.04em;margin:18px 0 0">{t.sections.model.title}</h2><p class="lede" style="color:#53627c">{t.sections.model.body}</p><div class="application-grid">{applicationModel.map((app) => <a class="application-card" href={app.href}><img src={app.image} alt={app.zh.title} loading="lazy" /><div class="application-copy"><h3 style="margin:0;font-size:1.35rem">{app.zh.title}</h3><p>{app.zh.body}</p><span style="color:var(--electric);font-weight:700">深入了解 →</span></div></a>)}</div><div class="model-grid">{modelLayers.map((layer) => <div class="model-item"><strong>{layer.zh[0]}</strong><span>{layer.zh[1]}</span></div>)}</div></div></section>
+
+  <section id="cases" class="section"><div class="shell"><div class="eyebrow">{t.sections.cases.label}</div><h2 style="font-size:clamp(2.2rem,5vw,4.5rem);line-height:1;letter-spacing:-.04em;margin:18px 0 0">{t.sections.cases.title}</h2><p class="lede">{t.sections.cases.body}</p><div class="feature-grid">{caseStudies.map((item) => <article class="feature-card"><span style="color:var(--electric);font-size:.82rem;font-weight:700">{item.zh.label}</span><h3 style="font-size:1.45rem;margin:24px 0 0">{item.zh.title}</h3><p>{item.zh.body}</p><p style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#8995ab">{item.zh.stack}</p></article>)}</div></div></section>
+  <section id="contact" class="contact-section"><div class="shell"><div class="glass contact-card"><img src="/assets/kefu_qr_code.png" alt="企业微信客服二维码" /><div><div class="eyebrow">CONTACT</div><h2>一起把业务世界跑起来。</h2><p>欢迎交流数据库接入、AI 原生应用与插件模式。</p><a href="mailto:contact@aidata.studio">contact@aidata.studio</a></div></div></div></section>
+  <DownloadPanel lang={lang} />
+</SiteLayout>
