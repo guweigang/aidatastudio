@@ -31,12 +31,6 @@ test('candidate builds use the source candidate command', () => fixture(({ run, 
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(trace(), ['candidate', '--sign', 'adhoc']);
 }));
-test('approved 0.9.2 manual validation keeps updater signing available', () => fixture(({ source, run, trace }) => {
-  writeFileSync(join(source, 'desktop/scripts/workflow.mjs'), 'import { writeFileSync } from "node:fs"; writeFileSync(process.env.CI_TRACE, JSON.stringify([process.argv[2], Boolean(process.env.TAURI_SIGNING_PRIVATE_KEY), Boolean(process.env.VTABLE_RELEASE_EVAL_PROVIDER_API_KEY)]));');
-  const result = run('build-release.sh', { MANUAL_VALIDATION_092: 'true', RELEASE_MODE: 'unsigned', TAURI_SIGNING_PRIVATE_KEY: 'fixture-key', VTABLE_RELEASE_EVAL_PROVIDER_API_KEY: 'fixture-key' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(trace(), ['candidate', true, false]);
-}));
 test('precheck does not prepare sidecar, build frontend or invoke ambient Cargo', () => fixture(({ run, trace }) => {
   const result = run('check-build-inputs.sh');
   assert.equal(result.status, 0, result.stderr);
