@@ -75,7 +75,7 @@ jobs:
 
   verify-windows-candidate:
     if: inputs.verify_windows_candidate_run_id != ''
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 15
     permissions:
       contents: read

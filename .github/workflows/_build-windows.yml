@@ -47,7 +47,7 @@ env:
 jobs:
   windows:
     name: Windows package (x64)
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 90
 
     steps:
@@ -133,9 +133,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .cache/vcpkg-binary-cache
-          key: windows-vcpkg-x64-windows-msvc-v1-${{ hashFiles('.github/workflows/_build-windows.yml', 'scripts/ci/windows/*.ps1') }}
+          key: windows-2022-vcpkg-x64-windows-msvc-v1-${{ hashFiles('.github/workflows/_build-windows.yml', 'scripts/ci/windows/*.ps1') }}
           restore-keys: |
-            windows-vcpkg-x64-windows-msvc-v1-
+            windows-2022-vcpkg-x64-windows-msvc-v1-
 
       - name: Cache Windows Cargo tools
         uses: actions/cache@v4
@@ -144,18 +144,18 @@ jobs:
             ~/.cargo/bin/cargo-tauri.exe
             ~/.cargo/registry
             ~/.cargo/git
-          key: windows-cargo-tools-v2-tauri-${{ env.TAURI_CLI_VERSION }}-${{ hashFiles('source/desktop/src-tauri/Cargo.lock') }}
+          key: windows-2022-cargo-tools-v2-tauri-${{ env.TAURI_CLI_VERSION }}-${{ hashFiles('source/desktop/src-tauri/Cargo.lock') }}
           restore-keys: |
-            windows-cargo-tools-v2-tauri-${{ env.TAURI_CLI_VERSION }}-
+            windows-2022-cargo-tools-v2-tauri-${{ env.TAURI_CLI_VERSION }}-
 
       - name: Cache Windows Tauri target
         id: tauri_cache
         uses: actions/cache/restore@v4
         with:
           path: source/desktop/src-tauri/target
-          key: windows-tauri-target-v1-${{ hashFiles('source/desktop/src-tauri/Cargo.lock') }}
+          key: windows-2022-tauri-target-v1-${{ hashFiles('source/desktop/src-tauri/Cargo.lock') }}
           restore-keys: |
-            windows-tauri-target-v1-
+            windows-2022-tauri-target-v1-
 
       - name: Setup V on Windows
         shell: pwsh
