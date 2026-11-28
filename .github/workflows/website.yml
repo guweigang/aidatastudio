@@ -32,3 +32,12 @@ jobs:
           cache-dependency-path: website/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Deploy website to Cloudflare
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          workingDirectory: website
+          wranglerVersion: '4.161.0'
+          command: deploy --keep-vars

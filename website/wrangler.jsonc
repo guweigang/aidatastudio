@@ -1,7 +1,10 @@
 {
-  "name": "aidata-studio-site",
+  "name": "aidata",
   "main": "./worker.js",
   "compatibility_date": "2026-11-17",
+  "routes": [
+    { "pattern": "www.aidata.studio", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
