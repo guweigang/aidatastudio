@@ -4,10 +4,12 @@ const { lang = 'zh' } = Astro.props;
 const t = copy[lang];
 const releasesUrl = `${site.github}/releases/latest`;
 const downloadLabel = lang === 'zh' ? '下载' : 'Download';
-const downloads = [
+const downloads: { key: string; label: string; asset?: string }[] = [
   { key: 'mac-arm', label: 'macOS (Apple Silicon)' },
   { key: 'mac-intel', label: 'macOS (Intel)' },
   { key: 'windows', label: 'Windows x64' },
+  { key: 'linux-deb', label: 'Linux x64 (.deb)', asset: 'AI.Data.Studio_{version}_amd64.deb' },
+  { key: 'linux-appimage', label: 'Linux x64 (AppImage)', asset: 'AI.Data.Studio_{version}_amd64.AppImage' },
 ];
 ---
 <section id="download" class="section grid-bg">
@@ -17,14 +19,15 @@ const downloads = [
       <h2 style="font-size:clamp(2.2rem,5vw,4.5rem);line-height:1.05;letter-spacing:-.04em;margin:18px 0 0">{t.sections.download.title}</h2>
       <p class="lede">{t.sections.download.body}</p>
       <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px">
-        {downloads.map(({ key, label }) => (
-          <a class="button button-primary" data-download-auto={key} href={releasesUrl}>
+        {downloads.map(({ key, label, asset }) => (
+          <a class="button button-primary" data-download-auto={key} data-release-asset={asset}
+            href={asset ? new URL(`/releases/v${site.releaseFallbackVersion}/${asset.replace('{version}', site.releaseFallbackVersion)}`, site.release).href : releasesUrl}>
             {downloadLabel} {label}
           </a>
         ))}
       </div>
       <p style="margin:20px 0;color:var(--muted);font-size:.85rem">
-        <span data-version></span> {lang === 'zh' ? 'Linux 版本正在准备中。' : 'Linux is coming later.'}
+        <span data-version>v{site.releaseFallbackVersion}</span>
       </p>
       <a class="button button-secondary" href={site.github} target="_blank" rel="noreferrer">{lang === 'zh' ? '查看 GitHub' : 'View on GitHub'}</a>
     </div>

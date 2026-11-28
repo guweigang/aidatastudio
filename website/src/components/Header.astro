@@ -23,7 +23,7 @@ const alternate = lang === 'zh'
       <a class:list={['nav-link', 'desktop-link', isArticles && 'is-active']} href={lang === 'zh' ? '/articles/' : '/en/articles/'} aria-current={isArticles ? 'page' : undefined}>{t.nav.articles}</a>
       <a class="desktop-link" href={site.github} target="_blank" rel="noreferrer">GitHub</a>
       <a href={alternate} class="button button-secondary language-link">{lang === 'zh' ? 'EN' : '中文'}</a>
-      <a href={lang === 'zh' ? '/#download' : '/en/#download'} class="button button-primary release-link">{t.nav.download} <span data-version>v0.6.1</span></a>
+      <a href={lang === 'zh' ? '/#download' : '/en/#download'} class="button button-primary release-link">{t.nav.download} <span data-version>v{site.releaseFallbackVersion}</span></a>
     </nav>
   </div>
 </header>

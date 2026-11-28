@@ -32,13 +32,19 @@ const t = copy[lang];
     <script is:inline>
       const releaseUrl = '/latest.json';
       fetch(releaseUrl).then((response) => response.ok ? response.json() : null).then((release) => {
-        if (!release?.version) return;
-        document.querySelectorAll('[data-version]').forEach((node) => node.textContent = `v${release.version.replace(/^v/, '')}`);
+        if (typeof release?.version !== 'string') return;
+        const version = release.version.replace(/^v/, '');
+        document.querySelectorAll('[data-version]').forEach((node) => node.textContent = `v${version}`);
         document.querySelectorAll('[data-download-auto]').forEach((node) => {
           const key = node.getAttribute('data-download-auto');
           const platformKey = key === 'mac-arm' ? 'darwin-aarch64' : key === 'mac-intel' ? 'darwin-x86_64' : key === 'windows' ? 'windows-x86_64' : key;
           const url = release.platforms?.[platformKey]?.url || release.downloads?.[key] || release[key];
-          if (url) node.setAttribute('href', url);
+          if (url) {
+            node.setAttribute('href', url);
+          } else if (node.dataset.releaseAsset && /^\d+\.\d+\.\d+$/.test(version)) {
+            const asset = node.dataset.releaseAsset.replace('{version}', version);
+            node.href = new URL(`/releases/v${version}/${asset}`, node.href).href;
+          }
         });
       }).catch(() => {});
       document.querySelectorAll('[data-screenshot-tab]').forEach((tab) => tab.addEventListener('click', () => {

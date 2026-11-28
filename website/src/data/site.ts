@@ -4,6 +4,7 @@ export const site = {
   name: 'AI Data Studio',
   github: 'https://github.com/guweigang/aidatastudio',
   release: 'https://update.aidata.studio/latest.json',
+  releaseFallbackVersion: '0.9.2',
   marketplace: 'https://workspaces.aidata.studio/',
   contact: 'https://work.weixin.qq.com/kfid/kfccaaee560d40a2c53'
 };
