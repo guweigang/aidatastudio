@@ -22,10 +22,13 @@ const sections = [
   .section-navigation {
     display:flex;
     gap:8px;
+    height:60px;
     max-width:100%;
-    margin-top:22px;
-    padding:2px 2px 5px;
+    align-items:center;
+    padding:2px clamp(16px, 3vw, 24px) 5px;
     overflow-x:auto;
+    background:var(--night);
+    border-bottom:1px solid var(--line);
     scrollbar-width:thin;
     scrollbar-color:rgba(148,198,255,.4) transparent;
   }
@@ -48,14 +51,17 @@ const sections = [
     border-color:var(--aurora);
     color:var(--aurora);
   }
-  :global(.site-main:has(.section-navigation) > section[id]) { scroll-margin-top:72px; }
+  :global(.site-top:has(.section-navigation) + .site-main > section[id]) { scroll-margin-top:137px; }
   @media (min-width:1050px) and (min-height:480px) {
     .section-navigation {
       display:grid;
       justify-items:start;
       width:max-content;
+      height:auto;
       padding:0;
       overflow:visible;
+      background:transparent;
+      border:0;
       position:fixed;
       z-index:2;
       top:50%;
@@ -64,7 +70,8 @@ const sections = [
       margin:0;
     }
     .section-navigation a { min-height:36px; }
-    :global(.site-main:has(.section-navigation) > section > .shell) {
+    :global(.site-top:has(.section-navigation) + .site-main > section[id]) { scroll-margin-top:77px; }
+    :global(.site-top:has(.section-navigation) + .site-main > section > .shell) {
       --content-inset:max(24px, calc((100% - 1180px) / 2));
       --rail-inset:max(20px, calc((100% - 1480px) / 2));
       width:min(1180px, calc(100% - var(--content-inset) - var(--rail-inset) - 174px));
@@ -72,7 +79,7 @@ const sections = [
     }
   }
   @media (max-width:600px) {
-    :global(.site-main:has(.section-navigation) > section[id]) { scroll-margin-top:64px; }
+    :global(.site-top:has(.section-navigation) + .site-main > section[id]) { scroll-margin-top:129px; }
   }
   @media (prefers-reduced-motion:reduce) {
     :global(html:has(.section-navigation)) { scroll-behavior:auto; }

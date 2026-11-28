@@ -26,7 +26,10 @@ const t = copy[lang];
     <meta property="og:image" content="https://www.aidata.studio/assets/ai_world_model_ide.png" />
   </head>
   <body>
-    <Header lang={lang} />
+    <div class="site-top">
+      <Header lang={lang} />
+      <slot name="section-navigation" />
+    </div>
     <main class="site-main"><slot /></main>
     <Footer lang={lang} />
     <script is:inline>

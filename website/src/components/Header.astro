@@ -9,7 +9,7 @@ const alternate = lang === 'zh'
   ? `/en${path === '/' ? '/' : path}`
   : path.replace(/^\/en(?=\/|$)/, '') || '/';
 ---
-<header class="site-header" style="position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(148,198,255,.14);background:rgba(8,13,32,.88);backdrop-filter:blur(18px)">
+<header class="site-header" style="border-bottom:1px solid rgba(148,198,255,.14);background:rgba(8,13,32,.88);backdrop-filter:blur(18px)">
   <div class="shell header-row">
     <a href={lang === 'zh' ? '/' : '/en/'} aria-label="Ai Data Studio">
       <picture>

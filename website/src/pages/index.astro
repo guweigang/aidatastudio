@@ -8,10 +8,10 @@ const lang = 'zh';
 const t = copy[lang];
 ---
 <SiteLayout lang={lang} title="以数据库为中心，构建 AI 原生应用" description={t.hero.body}>
+  <SectionNavigation slot="section-navigation" lang={lang} />
   <section class="section grid-bg" style="padding-top:110px">
     <div class="shell">
       <div class="hero-intro"><div class="eyebrow">{t.hero.eyebrow}</div><h1 class="headline">{t.hero.title}<br /><span class="gradient-text">Database defines the world.</span></h1></div>
-      <SectionNavigation lang={lang} />
       <div class="hero-grid">
         <div class="hero-copy"><p class="lede">{t.hero.body}</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px"><a class="button button-primary" href="#download">{t.hero.primary}</a><a class="button button-secondary" href="#cases">{t.hero.secondary}</a></div></div>
         <SpritePreview lang={lang} />

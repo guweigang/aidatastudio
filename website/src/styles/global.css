@@ -6,6 +6,7 @@ a { color:inherit; text-decoration:none; }
 ::selection { background:rgba(42,161,255,.35); }
 .shell { width:min(1180px,calc(100% - 48px)); margin-inline:auto; }
 .grid-bg { background-image:linear-gradient(rgba(148,198,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,198,255,.08) 1px,transparent 1px); background-size:56px 56px; }
+.site-top { position:sticky; top:0; z-index:10; }
 .site-main { background:radial-gradient(circle at 15% 4%,rgba(176,92,255,.18),transparent 28rem),radial-gradient(circle at 86% 4%,rgba(34,224,255,.15),transparent 30rem); }
 .eyebrow { color:var(--aurora); font:700 .75rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.28em; text-transform:uppercase; }
 .headline { max-width:900px; margin:20px 0 0; font-size:clamp(2.75rem,5.5vw,5.35rem); line-height:1.02; letter-spacing:-.04em; }
