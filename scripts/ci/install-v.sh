@@ -9,7 +9,7 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 : "${RUNNER_TEMP:?RUNNER_TEMP is required}"
 : "${GITHUB_PATH:?GITHUB_PATH is required}"
 : "${V_REPO:?V_REPO is required}"
-: "${V_COMMIT:?V_COMMIT is required}"
+: "${V_REF:?V_REF is required}"
 : "${VC_REPO:?VC_REPO is required}"
 : "${VC_COMMIT:?VC_COMMIT is required}"
 
@@ -17,11 +17,12 @@ install_root="${RUNNER_TEMP}/v"
 
 git init "$install_root"
 git -C "$install_root" remote add origin "$V_REPO"
-git -C "$install_root" fetch --depth 1 origin "$V_COMMIT"
+git -C "$install_root" fetch --depth 1 origin "$V_REF"
+resolved_commit="$(git -C "$install_root" rev-parse 'FETCH_HEAD^{commit}')"
 git -C "$install_root" checkout --detach FETCH_HEAD
 actual_commit="$(git -C "$install_root" rev-parse HEAD)"
-if [ "$actual_commit" != "$V_COMMIT" ]; then
-  echo "unexpected V commit: $actual_commit; expected $V_COMMIT" >&2
+if [ "$actual_commit" != "$resolved_commit" ]; then
+  echo "unexpected V commit: $actual_commit; expected $resolved_commit from $V_REF" >&2
   exit 1
 fi
 
@@ -50,8 +51,8 @@ make -C "$install_root" "$@" latest_tcc latest_legacy
 make -C "$install_root" "$@" local=1
 
 verified_commit="$(git -C "$install_root" rev-parse HEAD)"
-if [ "$verified_commit" != "$V_COMMIT" ]; then
-  echo "V checkout changed during build: $verified_commit; expected $V_COMMIT" >&2
+if [ "$verified_commit" != "$resolved_commit" ]; then
+  echo "V checkout changed during build: $verified_commit; expected $resolved_commit from $V_REF" >&2
   exit 1
 fi
 
@@ -61,5 +62,5 @@ if [ "$verified_vc_commit" != "$VC_COMMIT" ]; then
   exit 1
 fi
 "$install_root/v" version
-printf 'V commit: %s\n' "$verified_commit"
+printf 'V ref: %s\nV commit: %s\n' "$V_REF" "$verified_commit"
 printf '%s\n' "$install_root" >> "$GITHUB_PATH"

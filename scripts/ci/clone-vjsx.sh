@@ -2,8 +2,7 @@
 set -eu
 : "${VJSX_REPO:?VJSX_REPO required}"
 : "${VJSX_DIR:?VJSX_DIR required}"
-script_dir=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-VJSX_REF="${VJSX_REF:-$(tr -d '[:space:]' < "$script_dir/vjsx.commit")}"
+VJSX_REF="${VJSX_REF:-refs/heads/main}"
 git init "$VJSX_DIR"
 git -C "$VJSX_DIR" remote add origin "$VJSX_REPO"
 git -C "$VJSX_DIR" fetch --depth 1 origin "$VJSX_REF"

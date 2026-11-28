@@ -19,13 +19,13 @@ foreach ($line in Get-Content $toolchainPath) {
   }
   $toolchain[$key] = $value
 }
-foreach ($required in @("V_REPO", "V_COMMIT", "VC_REPO", "VC_COMMIT")) {
+foreach ($required in @("V_REPO", "V_REF", "VC_REPO", "VC_COMMIT")) {
   if (!$toolchain[$required]) {
     throw "missing $required in $toolchainPath"
   }
 }
 $vRepo = $toolchain["V_REPO"]
-$vCommit = $toolchain["V_COMMIT"]
+$vRef = $toolchain["V_REF"]
 
 $installRoot = Join-Path $env:RUNNER_TEMP "vlang"
 if (Test-Path $installRoot) {
@@ -35,7 +35,9 @@ git init $installRoot
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 git -C $installRoot remote add origin $vRepo
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-git -C $installRoot fetch --depth 1 origin $vCommit
+git -C $installRoot fetch --depth 1 origin $vRef
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$vCommit = (git -C $installRoot rev-parse 'FETCH_HEAD^{commit}').Trim()
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 git -C $installRoot checkout --detach FETCH_HEAD
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -100,5 +102,6 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($verifiedVcCommit -ne $vcCommit) {
   throw "vc checkout changed during build: $verifiedVcCommit; expected $vcCommit"
 }
+Write-Host "V ref: $vRef"
 Write-Host "V commit: $verifiedCommit"
 git -C $installRoot log -1 --oneline
