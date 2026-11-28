@@ -20,16 +20,21 @@ const sections = [
 
 <style>
   .section-navigation {
-    display:grid;
-    justify-items:start;
+    display:flex;
     gap:8px;
-    width:max-content;
+    max-width:100%;
     margin-top:22px;
+    padding:2px 2px 5px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(148,198,255,.4) transparent;
   }
   .section-navigation a {
     display:flex;
+    flex:0 0 auto;
     align-items:center;
-    min-height:36px;
+    min-height:44px;
+    white-space:nowrap;
     padding:0 12px;
     border:1px solid rgba(148,198,255,.26);
     border-radius:10px;
@@ -46,6 +51,11 @@ const sections = [
   :global(.site-main:has(.section-navigation) > section[id]) { scroll-margin-top:72px; }
   @media (min-width:1050px) and (min-height:480px) {
     .section-navigation {
+      display:grid;
+      justify-items:start;
+      width:max-content;
+      padding:0;
+      overflow:visible;
       position:fixed;
       z-index:2;
       top:50%;
@@ -53,6 +63,7 @@ const sections = [
       transform:translateY(-50%);
       margin:0;
     }
+    .section-navigation a { min-height:36px; }
     :global(.site-main:has(.section-navigation) > section > .shell) {
       --content-inset:max(24px, calc((100% - 1180px) / 2));
       --rail-inset:max(20px, calc((100% - 1480px) / 2));
