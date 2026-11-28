@@ -15,6 +15,9 @@ on:
       candidate:
         type: boolean
         default: false
+      manual_validation_092:
+        type: boolean
+        default: false
       prepare_updater:
         type: boolean
         default: false
@@ -187,6 +190,7 @@ jobs:
       - name: Build macOS release
         env:
           CANDIDATE_ONLY: ${{ inputs.candidate && !inputs.publish_github_release && !inputs.prepare_updater }}
+          MANUAL_VALIDATION_092: ${{ inputs.manual_validation_092 && inputs.prepare_updater && !inputs.publish_github_release && inputs.source_ref == 'addb278f0786faa05df110efcc5c093b38a1c4ee' }}
           RELEASE_MODE: ${{ inputs.release_mode }}
           TARGET_MODE: ${{ matrix.target_mode }}
           VTABLE_VJSX_PATH: ${{ github.workspace }}/${{ env.VJSX_DIR }}

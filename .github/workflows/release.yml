@@ -15,6 +15,10 @@ on:
         description: Release notes
         required: true
         type: string
+      manual_validation_092:
+        description: Use the operator's one-time manual validation for 0.9.2
+        type: boolean
+        default: false
       reuse_run_id:
         description: Prior release run with successful Apple Silicon, Windows and Linux artifacts
         required: false
@@ -37,12 +41,17 @@ jobs:
         env:
           SOURCE_REF: ${{ inputs.source_ref }}
           VERSION: ${{ inputs.version }}
+          MANUAL_VALIDATION_092: ${{ inputs.manual_validation_092 }}
           REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [[ ! "$SOURCE_REF" =~ ^[a-f0-9]{40}$ || ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "A full CNB commit SHA and a version such as 0.9.1 are required" >&2
+            exit 1
+          fi
+          if [[ "$MANUAL_VALIDATION_092" == true && ( "$VERSION" != 0.9.2 || "$SOURCE_REF" != addb278f0786faa05df110efcc5c093b38a1c4ee ) ]]; then
+            echo "The manual validation exception is limited to the approved 0.9.2 source commit"
             exit 1
           fi
           if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
@@ -67,6 +76,7 @@ jobs:
       source_ref: ${{ inputs.source_ref }}
       release_mode: unsigned
       target_mode: ${{ inputs.reuse_run_id != '' && 'intel' || 'both' }}
+      manual_validation_092: ${{ inputs.manual_validation_092 }}
       prepare_updater: true
       publish_github_release: false
     secrets: inherit
