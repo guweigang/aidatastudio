@@ -17,9 +17,7 @@ if (Test-Path $moduleRoot) {
 New-Item -ItemType Directory -Force -Path $moduleRoot | Out-Null
 Copy-Item -Recurse -Force $env:VTABLE_VJSX_PATH (Join-Path $moduleRoot "vjsx")
 Copy-Item -Recurse -Force (Join-Path $env:VTABLE_VJSX_PATH "runtimejs") (Join-Path $moduleRoot "runtimejs")
-$vduckdbModuleRoot = Join-Path $moduleRoot "rodabt"
-New-Item -ItemType Directory -Force -Path $vduckdbModuleRoot | Out-Null
-Copy-Item -Recurse -Force (Join-Path $env:GITHUB_WORKSPACE $env:VDUCKDB_DIR) (Join-Path $vduckdbModuleRoot "vduckdb")
+Copy-Item -Recurse -Force (Join-Path $env:GITHUB_WORKSPACE $env:VDUCKDB_DIR) (Join-Path $moduleRoot "vduckdb")
 Copy-Item -Recurse -Force (Join-Path $env:GITHUB_WORKSPACE $env:VCLICKHOUSE_DIR) (Join-Path $moduleRoot "vclickhouse")
 Copy-Item -Recurse -Force (Join-Path (Join-Path $env:GITHUB_WORKSPACE $env:MONGO_DIR) "src") (Join-Path $moduleRoot "mongo")
 Copy-Item -Recurse -Force (Join-Path $env:GITHUB_WORKSPACE $env:VMARKDOWN_DIR) (Join-Path $moduleRoot "vmarkdown")
