@@ -10,10 +10,13 @@ on:
     paths:
       - 'website/**'
       - '.github/workflows/website.yml'
-  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: aidatastudio-website-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -33,7 +36,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Deploy website to Cloudflare
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
