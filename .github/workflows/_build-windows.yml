@@ -353,7 +353,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.windows_meta.outputs.tag }}
-          name: AIData Studio ${{ steps.windows_meta.outputs.version }}
+          name: AI Data Studio ${{ steps.windows_meta.outputs.version }}
           files: |
             dist/windows/*
           fail_on_unmatched_files: true

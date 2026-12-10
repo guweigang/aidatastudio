@@ -164,7 +164,7 @@ jobs:
           (cd dist-release && sha256sum * > sha256sums.txt)
           printf '%s\n' "$NOTES" > release-notes.txt
           gh release create "v$VERSION" dist-release/* --draft --target "$GITHUB_SHA" \
-            --title "AIData Studio $VERSION" --notes-file release-notes.txt
+            --title "AI Data Studio $VERSION" --notes-file release-notes.txt
           gh release edit "v$VERSION" --draft=false --latest
 
   upload-r2:

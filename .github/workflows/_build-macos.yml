@@ -244,7 +244,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.release_meta.outputs.tag }}
-          name: AIData Studio ${{ steps.release_meta.outputs.version }}
+          name: AI Data Studio ${{ steps.release_meta.outputs.version }}
           body_path: dist/macos/RELEASE_NOTES.md
           files: |
             dist/macos/${{ steps.release_meta.outputs.artifact }}

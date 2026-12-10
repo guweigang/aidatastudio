@@ -42,6 +42,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.latest.outputs.tag }}
-          name: AIData Studio ${{ steps.latest.outputs.version }}
+          name: AI Data Studio ${{ steps.latest.outputs.version }}
           files: latest.json
           fail_on_unmatched_files: true
