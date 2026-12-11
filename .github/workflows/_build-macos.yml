@@ -84,6 +84,32 @@ jobs:
             git checkout "${{ inputs.source_ref }}"
           }
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: source/desktop/package-lock.json
+
+      - name: Check release evaluation configuration
+        if: ${{ !inputs.candidate || inputs.publish_github_release || inputs.prepare_updater }}
+        env:
+          VTABLE_RELEASE_EVAL_PROVIDER_TYPE: ${{ vars.VTABLE_RELEASE_EVAL_PROVIDER_TYPE }}
+          VTABLE_RELEASE_EVAL_PROVIDER_ENDPOINT: ${{ vars.VTABLE_RELEASE_EVAL_PROVIDER_ENDPOINT }}
+          VTABLE_RELEASE_EVAL_PROVIDER_MODEL: ${{ vars.VTABLE_RELEASE_EVAL_PROVIDER_MODEL }}
+          VTABLE_RELEASE_EVAL_PROVIDER_API_KEY: ${{ secrets.VTABLE_RELEASE_EVAL_PROVIDER_API_KEY }}
+          VTABLE_TEST_MYSQL_HOST: ${{ vars.VTABLE_TEST_MYSQL_HOST }}
+          VTABLE_TEST_MYSQL_PORT: ${{ vars.VTABLE_TEST_MYSQL_PORT || '3306' }}
+          VTABLE_TEST_MYSQL_USERNAME: ${{ vars.VTABLE_TEST_MYSQL_USERNAME }}
+          VTABLE_TEST_MYSQL_DATABASE: ${{ vars.VTABLE_TEST_MYSQL_DATABASE }}
+          VTABLE_TEST_MYSQL_PASSWORD: ${{ secrets.VTABLE_TEST_MYSQL_PASSWORD }}
+          VTABLE_TEST_POSTGRES_HOST: ${{ vars.VTABLE_TEST_POSTGRES_HOST }}
+          VTABLE_TEST_POSTGRES_PORT: ${{ vars.VTABLE_TEST_POSTGRES_PORT || '5432' }}
+          VTABLE_TEST_POSTGRES_USERNAME: ${{ vars.VTABLE_TEST_POSTGRES_USERNAME }}
+          VTABLE_TEST_POSTGRES_DATABASE: ${{ vars.VTABLE_TEST_POSTGRES_DATABASE }}
+          VTABLE_TEST_POSTGRES_PASSWORD: ${{ secrets.VTABLE_TEST_POSTGRES_PASSWORD }}
+        run: node "$GITHUB_WORKSPACE/$SOURCE_DIR/desktop/scripts/agent-release-eval.mjs" --check-config
+
       - name: Clone latest vjsx
         run: |
           set -eu
@@ -118,13 +144,6 @@ jobs:
 
       - name: Install V
         run: sh "$GITHUB_WORKSPACE/scripts/ci/macos/install-v.sh"
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: source/desktop/package-lock.json
 
       - name: Test source workflow adapter
         run: node --test "$GITHUB_WORKSPACE"/scripts/ci/macos/*.test.mjs
