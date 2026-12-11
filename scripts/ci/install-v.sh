@@ -46,8 +46,23 @@ case "$(uname -s)" in
     ;;
 esac
 
-# Refresh the platform C toolchain separately; local mode prevents a vc pull.
-make -C "$install_root" "$@" latest_tcc latest_legacy
+# Intel's FastC requires libtcc for bootstrap. Fetch the native bundle directly
+# because V's branch discovery falls back to an empty bundle on network errors.
+if [ "$(uname -s)" = Darwin ] && [ "$(uname -m)" = x86_64 ]; then
+    tcc_root="$install_root/thirdparty/tcc"
+    tcc_commit=566b6dfdb843763533e2134423f75139b4285a03
+    git init "$tcc_root"
+    git -C "$tcc_root" fetch --depth 1 https://github.com/vlang/tccbin "$tcc_commit"
+    git -C "$tcc_root" checkout --detach FETCH_HEAD
+    test "$(git -C "$tcc_root" rev-parse HEAD)" = "$tcc_commit"
+    test -s "$tcc_root/include/libtcc.h"
+    test -s "$tcc_root/lib/libtcc.a"
+    "$tcc_root/tcc.exe" --version
+    make -C "$install_root" "$@" latest_legacy
+else
+    make -C "$install_root" "$@" latest_tcc latest_legacy
+fi
+# Local mode prevents a vc or TinyCC pull.
 make -C "$install_root" "$@" local=1
 
 verified_commit="$(git -C "$install_root" rev-parse HEAD)"
