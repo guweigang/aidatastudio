@@ -12,6 +12,9 @@ on:
       target_mode:
         required: true
         type: string
+      skip_release_eval:
+        type: boolean
+        default: false
       candidate:
         type: boolean
         default: false
@@ -92,7 +95,7 @@ jobs:
           cache-dependency-path: source/desktop/package-lock.json
 
       - name: Check release evaluation configuration
-        if: ${{ !inputs.candidate || inputs.publish_github_release || inputs.prepare_updater }}
+        if: ${{ !inputs.skip_release_eval && (!inputs.candidate || inputs.publish_github_release || inputs.prepare_updater) }}
         env:
           VTABLE_RELEASE_EVAL_PROVIDER_TYPE: ${{ vars.VTABLE_RELEASE_EVAL_PROVIDER_TYPE }}
           VTABLE_RELEASE_EVAL_PROVIDER_ENDPOINT: ${{ vars.VTABLE_RELEASE_EVAL_PROVIDER_ENDPOINT }}
@@ -205,6 +208,7 @@ jobs:
 
       - name: Build macOS release
         env:
+          SKIP_RELEASE_EVAL: ${{ inputs.skip_release_eval }}
           CANDIDATE_ONLY: ${{ inputs.candidate && !inputs.publish_github_release && !inputs.prepare_updater }}
           RELEASE_MODE: ${{ inputs.release_mode }}
           TARGET_MODE: ${{ matrix.target_mode }}

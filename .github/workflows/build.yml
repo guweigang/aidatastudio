@@ -3,6 +3,10 @@ name: Build AIData Studio
 on:
   workflow_dispatch:
     inputs:
+      skip_release_eval:
+        description: Skip the macOS release evaluation for this run
+        type: boolean
+        default: false
       source_ref:
         description: "CNB source branch, tag, or commit to build"
         required: true
@@ -58,6 +62,7 @@ jobs:
     if: inputs.verify_windows_candidate_run_id == '' && (inputs.platform == 'macos' || inputs.platform == 'all')
     uses: ./.github/workflows/_build-macos.yml
     with:
+      skip_release_eval: ${{ inputs.skip_release_eval }}
       source_ref: ${{ inputs.source_ref }}
       release_mode: ${{ inputs.release_mode }}
       target_mode: ${{ inputs.target_mode }}

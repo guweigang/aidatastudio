@@ -3,6 +3,10 @@ name: Release AIData Studio
 on:
   workflow_dispatch:
     inputs:
+      skip_release_eval:
+        description: Skip the macOS release evaluation for this run
+        type: boolean
+        default: false
       source_ref:
         description: Full CNB source commit SHA
         required: true
@@ -64,6 +68,7 @@ jobs:
     needs: preflight
     uses: ./.github/workflows/_build-macos.yml
     with:
+      skip_release_eval: ${{ inputs.skip_release_eval }}
       source_ref: ${{ inputs.source_ref }}
       release_mode: unsigned
       target_mode: ${{ inputs.reuse_run_id != '' && 'intel' || 'both' }}

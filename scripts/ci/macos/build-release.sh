@@ -6,6 +6,11 @@ if [ "${CANDIDATE_ONLY:-false}" = true ]; then
   set -- candidate
 else
   set -- release
+  if [ "${SKIP_RELEASE_EVAL:-false}" = true ]; then
+    unset VTABLE_RELEASE_EVAL_PROVIDER_API_KEY VTABLE_TEST_MYSQL_PASSWORD VTABLE_TEST_POSTGRES_PASSWORD
+    echo "Release evaluation skipped by dispatch input."
+    set -- "$@" --skip-release-eval
+  fi
 fi
 case "${RELEASE_MODE:-unsigned}" in
   unsigned) set -- "$@" --sign adhoc ;;

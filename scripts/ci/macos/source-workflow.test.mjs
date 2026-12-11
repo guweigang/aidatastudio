@@ -31,6 +31,12 @@ test('candidate builds use the source candidate command', () => fixture(({ run, 
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(trace(), ['candidate', '--sign', 'adhoc']);
 }));
+test('release dispatch can omit evaluation while keeping the release command and signing mode', () => fixture(({ run, trace }) => {
+  const result = run('build-release.sh', { SKIP_RELEASE_EVAL: 'true', RELEASE_MODE: 'unsigned', TARGET_MODE: 'intel' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Release evaluation skipped/);
+  assert.deepEqual(trace(), ['release', '--skip-release-eval', '--sign', 'adhoc']);
+}));
 test('precheck does not prepare sidecar, build frontend or invoke ambient Cargo', () => fixture(({ run, trace }) => {
   const result = run('check-build-inputs.sh');
   assert.equal(result.status, 0, result.stderr);
