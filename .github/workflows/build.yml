@@ -44,6 +44,10 @@ on:
           - intel
           - both
           - universal
+      publish_updater:
+        description: Publish the updater manifest after uploading release packages
+        type: boolean
+        default: true
       publish_github_release:
         description: "Publish artifacts to a GitHub Release"
         required: true
@@ -136,7 +140,7 @@ jobs:
   update-manifest:
     if: >-
       always() &&
-      inputs.publish_github_release &&
+      inputs.publish_github_release && inputs.publish_updater &&
       inputs.verify_windows_candidate_run_id == '' &&
       (needs.macos.result == 'success' || needs.macos.result == 'skipped') &&
       (needs.windows.result == 'success' || needs.windows.result == 'skipped')
