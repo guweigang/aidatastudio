@@ -63,7 +63,17 @@ else
     make -C "$install_root" "$@" latest_tcc latest_legacy
 fi
 # Local mode prevents a vc or TinyCC pull.
-make -C "$install_root" "$@" local=1 VFLAGS="$V_BOOTSTRAP_FLAGS"
+make -C "$install_root" "$@" local=1
+
+# Compile the shipped tool with the pinned V driver. The older vc bootstrap
+# driver accepts these flags but does not emit the same allocator setup.
+(
+  cd "$install_root"
+  # The shared config is a space-separated list of compiler flags.
+  # shellcheck disable=SC2086
+  ./v -cc clang -nocache $V_BOOTSTRAP_FLAGS -o v-ci cmd/v
+  mv v-ci v
+)
 
 verified_commit="$(git -C "$install_root" rev-parse HEAD)"
 if [ "$verified_commit" != "$V_COMMIT" ]; then
