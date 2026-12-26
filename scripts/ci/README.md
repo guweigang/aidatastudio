@@ -13,11 +13,11 @@ independently into scripts. Pass GitHub expression values to scripts through
 explicit environment variables instead of embedding `${{ ... }}` expressions in
 script files.
 
-All platforms install V from `scripts/ci/v-toolchain.env`. macOS, Linux, and Windows
-fetch `guweigang/vlang` at `local-dev`, record the resolved commit, and verify
-that the checkout stays at that commit throughout the build. The bootstrap C
-sources remain pinned by `VC_COMMIT`. The vjsx and vduckdb checkouts default to
-`main`.
+All platforms install the exact `V_COMMIT` in `scripts/ci/v-toolchain.env` and
+check the compiler and `VC_COMMIT` before and after bootstrap. All three
+platforms run `stage-v-sources.sh` against `desktop/v-sources.lock` from the
+selected CNB revision. That step checks each archive digest and applies the
+source revision's patches before QuickJS or any V module is built.
 
 The macOS scripts are POSIX shell scripts and can be syntax-checked with:
 

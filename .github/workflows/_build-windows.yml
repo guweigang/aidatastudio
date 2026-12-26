@@ -29,15 +29,6 @@ env:
   VMARKDOWN_DIR: vmarkdown
   QUICKJS_DIR: quickjs
   CNB_SOURCE_REPO: ${{ vars.CNB_SOURCE_REPO || 'https://cnb.cool/bullsoft/vtable.git' }}
-  VJSX_REPO: ${{ vars.VJSX_REPO || 'https://github.com/guweigang/vjsx.git' }}
-  VDUCKDB_REPO: ${{ vars.VDUCKDB_REPO || 'https://github.com/guweigang/vduckdb.git' }}
-  VDUCKDB_REF: ${{ vars.VDUCKDB_REF || 'main' }}
-  VCLICKHOUSE_REPO: ${{ vars.VCLICKHOUSE_REPO || 'https://github.com/guweigang/vclickhouse.git' }}
-  VCLICKHOUSE_REF: ${{ vars.VCLICKHOUSE_REF || 'main' }}
-  MONGO_REPO: ${{ vars.MONGO_REPO || 'https://github.com/guweigang/mongo.git' }}
-  MONGO_REF: ${{ vars.MONGO_REF || 'main' }}
-  VMARKDOWN_REPO: ${{ vars.VMARKDOWN_REPO || 'https://github.com/guweigang/vmarkdown.git' }}
-  VMARKDOWN_REF: ${{ vars.VMARKDOWN_REF || 'master' }}
   DUCKDB_VERSION: ${{ vars.DUCKDB_VERSION || 'v1.5.5' }}
   VCPKG_BINARY_CACHE_DIR: ${{ github.workspace }}\.cache\vcpkg-binary-cache
   VTABLE_SIDECAR_V_CC: ${{ vars.VTABLE_SIDECAR_V_CC || 'clang' }}
@@ -71,21 +62,9 @@ jobs:
             -SourceRef "${{ inputs.source_ref }}" `
             -Destination "$env:SOURCE_DIR"
 
-      - name: Clone latest vjsx
+      - name: Stage locked V sources
         shell: bash
-        run: sh scripts/ci/clone-vjsx.sh
-
-      - name: Clone V modules
-        shell: pwsh
-        run: |
-          git clone --depth 1 --branch "$env:VDUCKDB_REF" "$env:VDUCKDB_REPO" "$env:VDUCKDB_DIR"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git clone --depth 1 --branch "$env:VCLICKHOUSE_REF" "$env:VCLICKHOUSE_REPO" "$env:VCLICKHOUSE_DIR"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git clone --depth 1 --branch "$env:MONGO_REF" "$env:MONGO_REPO" "$env:MONGO_DIR"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git clone --depth 1 --branch "$env:VMARKDOWN_REF" "$env:VMARKDOWN_REPO" "$env:VMARKDOWN_DIR"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        run: sh scripts/ci/stage-v-sources.sh
 
       - name: Ensure vjsx managed QuickJS source
         shell: bash

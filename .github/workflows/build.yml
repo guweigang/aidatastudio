@@ -82,6 +82,13 @@ jobs:
       publish_github_release: ${{ inputs.publish_github_release }}
     secrets: inherit
 
+  linux:
+    if: inputs.verify_windows_candidate_run_id == '' && inputs.platform == 'all' && !inputs.publish_github_release
+    uses: ./.github/workflows/linux.yml
+    with:
+      source_ref: ${{ inputs.source_ref }}
+    secrets: inherit
+
   verify-windows-candidate:
     if: inputs.verify_windows_candidate_run_id != ''
     runs-on: windows-2022

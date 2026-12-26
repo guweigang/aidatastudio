@@ -43,6 +43,7 @@ xattr -rd com.apple.quarantine /Applications/AI\ Data\ Studio.app
 Open **Actions -> Build AIData Studio -> Run workflow**, then choose:
 
 - `source_ref`: CNB branch, tag, or commit to build.
+- `platform`: choose `all` with publishing disabled to verify macOS, Windows and Linux together.
 - `release_mode`: `unsigned`, `signed`, or `signed-skip-stapling`.
 - `target_mode`: `host`, `apple-silicon`, `intel`, `both`, or `universal`.
 - `publish_github_release`: upload the DMG/checksums to a GitHub Release.
@@ -51,10 +52,6 @@ Open **Actions -> Build AIData Studio -> Run workflow**, then choose:
 
 - `CNB_SOURCE_REPO`: source repository URL. Defaults to
   `https://cnb.cool/bullsoft/vtable.git`.
-- `VJSX_REPO`: vjsx repository URL. Defaults to
-  `https://github.com/guweigang/vjsx.git`.
-- vjsx and vduckdb default to `main`. The vjsx checkout records the resolved
-  revision in the build log.
 - `VTABLE_SIDECAR_V_FLAGS`: V compile flags. Defaults to
   `-cc clang -show-c-output -d build_quickjs -d use_openssl`.
 - `VTABLE_WINDOWS_SIDECAR_V_FLAGS`: Windows sidecar V compile flags. Defaults
@@ -64,6 +61,8 @@ Open **Actions -> Build AIData Studio -> Run workflow**, then choose:
   enabled.
 - `TAURI_UPDATER_ENDPOINT`: optional updater manifest URL. Defaults to
   `https://github.com/guweigang/aidatastudio/releases/latest/download/latest.json`.
+
+Every platform reads the source revision’s `desktop/v-sources.lock` and applies its checked-in patches. The shared V compiler and bootstrap commits are configured in `scripts/ci/v-toolchain.env`.
 
 QuickJS source preparation is delegated to `vjsx/scripts/ensure-quickjs.sh`.
 The workflow exports `VJS_QUICKJS_PATH` for the vtable sidecar build, so this
