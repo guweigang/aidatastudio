@@ -14,7 +14,9 @@ explicit environment variables instead of embedding `${{ ... }}` expressions in
 script files.
 
 All platforms install the exact `V_COMMIT` in `scripts/ci/v-toolchain.env` and
-check the compiler and `VC_COMMIT` before and after bootstrap. All three
+check the compiler and `VC_COMMIT` before and after bootstrap. The compiler
+uses the same arena allocator (`-prealloc`) as the locally verified build. These
+flags apply to the compiler executable. All three
 platforms run `stage-v-sources.sh` against `desktop/v-sources.lock` from the
 selected CNB revision. That step checks each archive digest and applies the
 source revision's patches before QuickJS or any V module is built.

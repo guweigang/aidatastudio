@@ -13,13 +13,13 @@ foreach ($line in Get-Content $toolchainPath) {
     throw "invalid V toolchain config line: $line"
   }
   $key = $trimmed.Substring(0, $separatorIndex).Trim()
-  $value = $trimmed.Substring($separatorIndex + 1).Trim()
+  $value = $trimmed.Substring($separatorIndex + 1).Trim().Trim('"')
   if (!$key -or !$value) {
     throw "invalid V toolchain config line: $line"
   }
   $toolchain[$key] = $value
 }
-foreach ($required in @("V_REPO", "V_COMMIT", "VC_REPO", "VC_COMMIT")) {
+foreach ($required in @("V_REPO", "V_COMMIT", "V_BOOTSTRAP_FLAGS", "VC_REPO", "VC_COMMIT")) {
   if (!$toolchain[$required]) {
     throw "missing $required in $toolchainPath"
   }
@@ -71,6 +71,11 @@ try {
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   cmd /c makev.bat -msvc --local
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  # makev.bat does not accept compiler flags for its bootstrap stages.
+  $bootstrapFlags = $toolchain["V_BOOTSTRAP_FLAGS"] -split "\s+"
+  & (Join-Path $installRoot "v.exe") -cc msvc -nocache @bootstrapFlags -o v-ci.exe cmd/v
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  Move-Item -Force "v-ci.exe" "v.exe"
 } finally {
   Pop-Location
 }

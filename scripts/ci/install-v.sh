@@ -10,6 +10,7 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 : "${GITHUB_PATH:?GITHUB_PATH is required}"
 : "${V_REPO:?V_REPO is required}"
 : "${V_COMMIT:?V_COMMIT is required}"
+: "${V_BOOTSTRAP_FLAGS:?V_BOOTSTRAP_FLAGS is required}"
 : "${VC_REPO:?VC_REPO is required}"
 : "${VC_COMMIT:?VC_COMMIT is required}"
 
@@ -62,7 +63,7 @@ else
     make -C "$install_root" "$@" latest_tcc latest_legacy
 fi
 # Local mode prevents a vc or TinyCC pull.
-make -C "$install_root" "$@" local=1
+make -C "$install_root" "$@" local=1 VFLAGS="$V_BOOTSTRAP_FLAGS"
 
 verified_commit="$(git -C "$install_root" rev-parse HEAD)"
 if [ "$verified_commit" != "$V_COMMIT" ]; then
