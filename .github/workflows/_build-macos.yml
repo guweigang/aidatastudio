@@ -108,6 +108,9 @@ jobs:
         shell: bash
         run: sh scripts/ci/stage-v-sources.sh
 
+      - name: Install DuckDB native library
+        run: sh "$GITHUB_WORKSPACE/scripts/ci/macos/install-duckdb.sh"
+
       - name: Ensure vjsx managed QuickJS source
         run: |
           set -eu
