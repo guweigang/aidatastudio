@@ -173,6 +173,10 @@ jobs:
         shell: pwsh
         run: npm ci
 
+      - name: Build dashboard runtime
+        working-directory: source/desktop
+        run: node node_modules/vite/bin/vite.js build --config vite.dashboard.config.ts
+
       - name: Build Rust SQL parser
         working-directory: source
         shell: pwsh
