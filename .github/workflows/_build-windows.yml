@@ -163,6 +163,10 @@ jobs:
         shell: pwsh
         run: '& "$env:GITHUB_WORKSPACE\scripts\ci\windows\configure-v-native-sdk.ps1"'
 
+      - name: Test OCR model download retries
+        working-directory: source
+        run: python desktop/scripts/test-fetch-attachment-ocr-models.py -v
+
       - name: Build and stage native attachment OCR
         working-directory: source
         shell: pwsh
